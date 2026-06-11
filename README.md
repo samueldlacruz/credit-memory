@@ -1,4 +1,4 @@
-# Credit Memory 🃏
+# Credit Memory 
 
 Juego educativo para aprender conceptos de tarjetas de crédito de forma divertida.
 
