@@ -1,0 +1,152 @@
+:root {
+  --border-color: #000000;
+  --border-width: 3px;
+  --border-heavy: 4px;
+
+  --shadow-sm: 2px 2px 0px #000;
+  --shadow-md: 4px 4px 0px #000;
+  --shadow-lg: 6px 6px 0px #000;
+  --shadow-hover: 8px 8px 0px #000;
+
+  --bg-primary: #EEF2FF;
+  --bg-secondary: #FFFFFF;
+  --bg-dark: #1A1A1A;
+  --bg-light: #F5F7FF;
+
+  --card-saldo: #FF5C5C;
+  --card-corte: #FF8C42;
+  --card-limite: #F59E0B;
+  --card-compra: #5CE1E6;
+  --card-pagoMin: #95E77E;
+  --card-pagoTotal: #2ECC71;
+  --card-interes: #9B9B9B;
+  --card-cashback: #A855F7;
+  --card-fecha: #3B82F6;
+  --card-mora: #E74C3C;
+  --card-fechaLimite: #06b6d4;
+  --card-otroMonto: #10B981;
+
+  --success: #2ECC71;
+  --danger: #E74C3C;
+  --warning: #F59E0B;
+  --info: #3B82F6;
+
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--bg-dark);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.neo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--bg-secondary);
+  color: var(--bg-dark);
+  border: var(--border-heavy) solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: transform 0.15s, box-shadow 0.15s;
+  cursor: pointer;
+  user-select: none;
+}
+
+.neo-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.neo-btn-primary {
+  background: var(--bg-primary);
+}
+
+.neo-btn-success {
+  background: var(--success);
+}
+
+.neo-btn-danger {
+  background: var(--danger);
+  color: var(--bg-secondary);
+}
+
+.neo-card {
+  background: var(--bg-secondary);
+  border: var(--border-heavy) solid var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.neo-panel {
+  background: var(--bg-secondary);
+  border: var(--border-heavy) solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  padding: 1.5rem;
+}
+
+.neo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  background: var(--bg-dark);
+  color: var(--bg-secondary);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.neo-input {
+  padding: 0.75rem 1rem;
+  background: var(--bg-secondary);
+  border: var(--border-heavy) solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+  transition: box-shadow 0.15s;
+}
+
+.neo-input:focus {
+  box-shadow: var(--shadow-md);
+}
+
+.neo-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --border-width: 2px;
+    --border-heavy: 3px;
+    --shadow-sm: 2px 2px 0px #000;
+    --shadow-md: 3px 3px 0px #000;
+    --shadow-lg: 4px 4px 0px #000;
+  }
+}

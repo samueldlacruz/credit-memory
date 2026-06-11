@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Memory - Juego Educativo</title>
+  
+  <!-- PWA Meta Tags -->
+  <meta name="description" content="Juego educativo para aprender conceptos de tarjetas de crédito">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Credit Memory">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/neo-brutalism.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/stats.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- SVG Sprites -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <symbol id="icon-saldo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="1" x2="12" y2="23"></line>
+      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+    </symbol>
+    <symbol id="icon-corte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+      <line x1="16" y1="2" x2="16" y2="6"></line>
+      <line x1="8" y1="2" x2="8" y2="6"></line>
+      <line x1="3" y1="10" x2="21" y2="10"></line>
+    </symbol>
+    <symbol id="icon-limite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+    </symbol>
+    <symbol id="icon-compra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+    </symbol>
+    <symbol id="icon-pagoMin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2v10"></path>
+      <path d="M18.36 5.64A9 9 0 1 1 5.64 5.64"></path>
+    </symbol>
+    <symbol id="icon-pagoTotal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </symbol>
+    <symbol id="icon-interes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="5" x2="5" y2="19"></line>
+      <circle cx="6.5" cy="6.5" r="2.5"></circle>
+      <circle cx="17.5" cy="17.5" r="2.5"></circle>
+    </symbol>
+    <symbol id="icon-cashback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 12 20 22 4 22 4 12"></polyline>
+      <rect x="2" y="7" width="20" height="5"></rect>
+      <line x1="12" y1="22" x2="12" y2="7"></line>
+      <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+      <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+    </symbol>
+    <symbol id="icon-fecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <polyline points="12 6 12 12 16 14"></polyline>
+    </symbol>
+    <symbol id="icon-mora" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+      <line x1="12" y1="9" x2="12" y2="13"></line>
+      <line x1="12" y1="17" x2="12.01" y2="17"></line>
+    </symbol>
+    <symbol id="icon-fechaLimite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <polyline points="12 6 12 12 16 14"></polyline>
+      <line x1="12" y1="2" x2="12" y2="4"></line>
+      <line x1="10" y1="2" x2="14" y2="2"></line>
+    </symbol>
+    <symbol id="icon-otroMonto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="1" x2="12" y2="23"></line>
+      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+      <line x1="4" y1="12" x2="20" y2="12"></line>
+    </symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+      <line x1="1" y1="10" x2="23" y2="10"></line>
+    </symbol>
+    <symbol id="icon-restart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="23 4 23 10 17 10"></polyline>
+      <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+    </symbol>
+  </svg>
+
+  <!-- Main Game Container -->
+  <div class="neo-container">
+    <!-- Header -->
+    <header class="game-header">
+      <h1 class="game-title">
+        Credit <br/> Memory
+      </h1>
+      <p class="game-description">Aprende conceptos de tarjetas de crédito <br/> de forma divertida</p>
+    </header>
+
+    <!-- Credit Card Stats -->
+    <div class="credit-card">
+      <div class="credit-card-header">
+        <svg class="credit-card-chip" width="40" height="30" viewBox="0 0 40 30">
+          <rect x="0" y="0" width="40" height="30" rx="4" fill="#D4AF37"/>
+          <line x1="0" y1="10" x2="40" y2="10" stroke="#B8960C" stroke-width="1"/>
+          <line x1="0" y1="20" x2="40" y2="20" stroke="#B8960C" stroke-width="1"/>
+          <line x1="13" y1="0" x2="13" y2="30" stroke="#B8960C" stroke-width="1"/>
+          <line x1="27" y1="0" x2="27" y2="30" stroke="#B8960C" stroke-width="1"/>
+        </svg>
+        <span class="credit-card-type">CREDIT MEMORY</span>
+      </div>
+      <div class="credit-card-number" id="cardNumber">•••• •••• •••• ••••</div>
+      <div class="credit-card-footer">
+        <div class="credit-card-holder">
+          <span class="credit-card-label">CARD HOLDER</span>
+          <input type="text" class="credit-card-name" id="cardHolderName" placeholder="TU NOMBRE" maxlength="20">
+        </div>
+        <div class="credit-card-expiry">
+          <span class="credit-card-label">EXPIRES</span>
+          <span class="credit-card-date" id="cardExpiry">MM/YY</span>
+        </div>
+      </div>
+      <div class="credit-card-stats">
+        <div class="credit-card-stat">
+          <span class="credit-card-stat-label">Cashback</span>
+          <span class="credit-card-stat-value" id="cashbackValue">$0</span>
+        </div>
+        <div class="credit-card-stat">
+          <span class="credit-card-stat-label">Monto</span>
+          <span class="credit-card-stat-value" id="montoValue">$5,000</span>
+        </div>
+        <div class="credit-card-stat">
+          <span class="credit-card-stat-label">Matches</span>
+          <span class="credit-card-stat-value" id="matchesValue">
+            <span id="matchesStar" class="matches-star">⭐</span>
+            <span id="matchesNumber">0</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Game Board -->
+    <div class="board-container">
+      <div class="board" id="board"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="neo-btn" id="btnRestart">
+        <svg width="18" height="18"><use href="#icon-restart"/></svg>
+        Reiniciar
+      </button>
+    </div>
+  </div>
+
+  <!-- Explanation Modal -->
+  <div class="modal-overlay" id="explanationModal" style="display: none;">
+    <div class="modal neo-panel explanation-modal">
+      <span class="explanation-icon" id="explanationIcon">
+        <svg width="36" height="36"><use href="#icon-card"/></svg>
+      </span>
+      <h3 class="explanation-title" id="explanationTitle">Concepto</h3>
+      <p class="explanation-definition" id="explanationDefinition">
+        Definición del concepto aquí...
+      </p>
+      <button class="neo-btn neo-btn-primary" id="btnCloseExplanation">
+        Continuar
+      </button>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div class="modal-overlay" id="gameOverModal" style="display: none;">
+    <div class="modal neo-panel animate-level-up">
+      <h2 class="modal-title">Game Over</h2>
+      <p class="modal-message">Se acabó tu monto.</p>
+      <div class="modal-stats">
+        <div class="stat-box">
+          <span class="stat-label">Cashback</span>
+          <span class="stat-value" id="finalCashback">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Matches</span>
+          <span class="stat-value" id="finalMatches">0</span>
+        </div>
+      </div>
+      <button class="neo-btn neo-btn-primary" id="btnRetry">
+        Jugar de Nuevo
+      </button>
+    </div>
+  </div>
+
+  <!-- Level Complete Modal -->
+  <div class="modal-overlay" id="levelCompleteModal" style="display: none;">
+    <div class="modal neo-panel animate-level-up">
+      <h2 class="modal-title">¡Ganaste!</h2>
+      <p class="modal-message">Completaste todas las parejas.</p>
+      <div class="modal-stats">
+        <div class="stat-box">
+          <span class="stat-label">Cashback</span>
+          <span class="stat-value" id="winCashback">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Monto</span>
+          <span class="stat-value" id="winMonto">0</span>
+        </div>
+      </div>
+      <button class="neo-btn neo-btn-success" id="btnPlayAgain">
+        Jugar de Nuevo
+      </button>
+    </div>
+  </div>
+
+  <!-- Start Screen Modal -->
+  <div class="modal-overlay" id="startModal">
+    <div class="modal neo-panel animate-level-up">
+      <h2 class="modal-title">
+        <svg width="40" height="40"><use href="#icon-card"/></svg>
+        Credit Memory
+      </h2>
+      <p class="modal-message">Aprende sobre tarjetas de crédito jugando. Empareja cartas financieras y mantén tu monto.</p>
+      <div class="modal-rules">
+        <div class="rule-item">
+          <span class="rule-icon">🃏</span>
+          <span>Voltea cartas para encontrar parejas</span>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">💰</span>
+          <span>Cada error cuesta $175 de tu monto</span>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">🎁</span>
+          <span>Cada acierto te da $25 de cashback</span>
+        </div>
+        <div class="rule-item">
+          <span class="rule-icon">⚠️</span>
+          <span>Si tu monto llega a $0, es Game Over</span>
+        </div>
+      </div>
+      <button class="neo-btn neo-btn-primary" id="btnStart">
+        Empezar a Jugar
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/sounds.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
+<style>
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: modalFadeIn 0.3s ease;
+  }
+
+  .modal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .modal-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .modal-message {
+    font-size: 1rem;
+    color: #444;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .modal-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem;
+    background: var(--bg-light);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stat-box .stat-label {
+    font-family: var(--font-heading);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #666;
+  }
+
+  .stat-box .stat-value {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .modal-rules {
+    text-align: left;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    background: var(--bg-light);
+    border: var(--border-width) solid var(--border-color);
+  }
+
+  .rule-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+    font-size: 0.85rem;
+  }
+
+  .rule-icon {
+    font-size: 1rem;
+    width: 24px;
+    text-align: center;
+  }
+
+  .modal .neo-btn {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .explanation-modal {
+    text-align: center;
+  }
+
+  .explanation-modal .explanation-icon {
+    font-size: 3rem;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-primary);
+    border: var(--border-heavy) solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    margin: 0 auto 1rem;
+  }
+
+  .explanation-modal .explanation-definition {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 1.25rem;
+    padding: 0.75rem;
+    background: var(--bg-light);
+    border: var(--border-width) solid var(--border-color);
+  }
+</style>

@@ -1,0 +1,249 @@
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  padding: 0.75rem;
+  background: var(--bg-secondary);
+  border: var(--border-heavy) solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.hud-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.5rem;
+  border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.hud-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hud-title svg {
+  width: 22px;
+  height: 22px;
+}
+
+.hud-meta {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.hud-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.35rem 0.5rem;
+  background: var(--bg-light);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  min-width: 70px;
+  flex: 1;
+}
+
+.stat-label {
+  font-family: var(--font-heading);
+  font-size: 0.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #666;
+  margin-bottom: 0.1rem;
+  white-space: nowrap;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--bg-dark);
+}
+
+.stat-value.positive {
+  color: var(--success);
+}
+
+.stat-value.negative {
+  color: var(--danger);
+}
+
+.stat-value.warning {
+  color: var(--card-corte);
+}
+
+/* Bar indicator */
+.stat-bar {
+  width: 100%;
+  height: 5px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  margin-top: 0.2rem;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  background: var(--success);
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.stat-bar-fill.warning {
+  background: var(--card-corte);
+}
+
+.stat-bar-fill.danger {
+  background: var(--danger);
+}
+
+/* Controls */
+.hud-controls {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-pay {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  background: var(--success);
+  color: var(--bg-dark);
+  border: var(--border-heavy) solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-pay:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-pay:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-pay:disabled {
+  background: var(--card-interes);
+  color: #666;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-pay svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-secondary {
+  background: var(--bg-secondary);
+}
+
+/* Progress indicator */
+.progress-container {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-dark);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--bg-primary);
+  transition: width 0.3s ease;
+}
+
+/* Timer */
+.timer {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  background: var(--bg-dark);
+  color: var(--bg-primary);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.timer.warning {
+  color: var(--danger);
+  animation: timerPulse 1s ease infinite;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .hud {
+    padding: 0.5rem;
+    gap: 0.4rem;
+  }
+
+  .hud-header {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .hud-title {
+    font-size: 0.9rem;
+  }
+
+  .stat-box {
+    min-width: 60px;
+    padding: 0.25rem 0.4rem;
+  }
+
+  .stat-value {
+    font-size: 0.7rem;
+  }
+
+  .stat-label {
+    font-size: 0.5rem;
+  }
+
+  .btn-pay {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.75rem;
+  }
+}
